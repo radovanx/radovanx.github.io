@@ -209,28 +209,23 @@ View on GitHub
 <span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">    style BUILD fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">d97706</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">color</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">fff</span></span></code></pre>
 <h2 id="stale-documentation-is-poison">Stale Documentation Is Poison</h2>
 <p>For human developers, stale docs are annoying — humans are skeptical of bad docs. For AI agents reading documentation on every request, <strong>stale information actively poisons the context</strong>.</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Dangerous</th><th>Safe</th></tr></thead><tbody><tr><td><code>src/auth/handlers.ts</code> — file paths change constantly</td><td>“authentication logic” — capabilities are more stable</td></tr><tr><td><code>org.users_table</code> — schema migrations happen</td><td>“user identity management” — domain concepts drift slowly</td></tr><tr><td><code>run npm test:unit</code> — scripts rename</td><td>“run the unit test suite” — intent is stable</td></tr></tbody></table>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="mermaid"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">graph</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> LR</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    subgraph</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Dangerous</span><span style="color:#24292E;--shiki-dark:#E1E4E8">["❌ </span><span style="color:#E36209;--shiki-dark:#FFAB70">Stale </span><span style="color:#24292E;--shiki-dark:#E1E4E8">— </span><span style="color:#E36209;--shiki-dark:#FFAB70">paths and commands</span><span style="color:#24292E;--shiki-dark:#E1E4E8">"]</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">        D1</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"`src/auth/handlers.ts`\nfile paths change constantly"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">        D2</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"`org.users_table`\nschema migrations happen"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">        D3</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"`run npm test:unit`\nscripts rename"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    end</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    subgraph</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Safe</span><span style="color:#24292E;--shiki-dark:#E1E4E8">["✅ </span><span style="color:#E36209;--shiki-dark:#FFAB70">Durable </span><span style="color:#24292E;--shiki-dark:#E1E4E8">— </span><span style="color:#E36209;--shiki-dark:#FFAB70">capabilities and concepts</span><span style="color:#24292E;--shiki-dark:#E1E4E8">"]</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">        S1</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"'authentication logic'\ncapabilities are more stable"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">        S2</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"'user identity management'\ndomain concepts drift slowly"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">        S3</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"'run the unit test suite'\nintent is stable"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    end</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">    D1 </span><span style="color:#D73A49;--shiki-dark:#F97583">-.->|</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"replace with"</span><span style="color:#D73A49;--shiki-dark:#F97583">|</span><span style="color:#E36209;--shiki-dark:#FFAB70"> S1</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">    D2 </span><span style="color:#D73A49;--shiki-dark:#F97583">-.->|</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"replace with"</span><span style="color:#D73A49;--shiki-dark:#F97583">|</span><span style="color:#E36209;--shiki-dark:#FFAB70"> S2</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">    D3 </span><span style="color:#D73A49;--shiki-dark:#F97583">-.->|</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"replace with"</span><span style="color:#D73A49;--shiki-dark:#F97583">|</span><span style="color:#E36209;--shiki-dark:#FFAB70"> S3</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">    style Dangerous fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">7f1d1d</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">color</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">fff</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">    style Safe fill</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">064e3b</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span><span style="color:#E36209;--shiki-dark:#FFAB70">color</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:#</span><span style="color:#E36209;--shiki-dark:#FFAB70">fff</span></span></code></pre>
 <p>Describe <strong>capabilities and concepts</strong>, not <strong>paths and commands</strong>. Let the agent discover structure just-in-time during planning.</p>
 <blockquote>
 <p><strong>Key insight:</strong> For human developers, stale docs are annoying — humans are skeptical of wrong instructions and mentally filter them. For AI agents, stale documentation is actively authoritative: the agent follows it confidently into the wrong directory, the wrong command, the renamed schema. The human’s healthy skepticism doesn’t exist in the agent loop.</p>
@@ -301,7 +296,7 @@ View on GitHub
 <span class="line"><span>8. Leave only the three essentials in root AGENTS.md</span></span></code></pre>
 <h2 id="programmatic-audit">Programmatic Audit</h2>
 <p>Run this in CI to enforce the minimal-progressive-composable rule automatically:</p>
-<div class="runnable-code-wrapper" data-runnable-id="runnable-30" data-runnable-lang="typescript"><pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="typescript"><code><span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">// TypeScript: audit AGENTS.md for bloat and anti-patterns</span></span>
+<div class="runnable-code-wrapper" data-runnable-id="runnable-36" data-runnable-lang="typescript"><pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="typescript"><code><span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">// TypeScript: audit AGENTS.md for bloat and anti-patterns</span></span>
 <span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">import</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> { readFileSync } </span><span style="color:#D73A49;--shiki-dark:#F97583">from</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> "node:fs"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">interface</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> AgentsMdAudit</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -343,8 +338,8 @@ View on GitHub
 <span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">  process.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">exit</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#005CC5;--shiki-dark:#79B8FF">1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span>
 <span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">// Output (bloated): "⚠ AGENTS.md issues: Too long: 350 lines (target ≤ 200); Contains file paths — replace with capability descriptions"</span></span>
-<span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">// Output (clean):   "✓ AGENTS.md is minimal and clean"</span></span></code></pre><div class="runnable-toolbar"><button class="runnable-btn" data-run-id="runnable-30" type="button">Run</button><button class="runnable-btn runnable-btn--clear" data-clear-id="runnable-30" type="button" style="display:none">Clear</button></div><pre class="runnable-output" id="output-runnable-30" style="display:none"></pre></div>
-<div class="runnable-code-wrapper" data-runnable-id="runnable-31" data-runnable-lang="php"><pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="php"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">&#x3C;?</span><span style="color:#005CC5;--shiki-dark:#79B8FF">php</span></span>
+<span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">// Output (clean):   "✓ AGENTS.md is minimal and clean"</span></span></code></pre><div class="runnable-toolbar"><button class="runnable-btn" data-run-id="runnable-36" type="button">Run</button><button class="runnable-btn runnable-btn--clear" data-clear-id="runnable-36" type="button" style="display:none">Clear</button></div><pre class="runnable-output" id="output-runnable-36" style="display:none"></pre></div>
+<div class="runnable-code-wrapper" data-runnable-id="runnable-37" data-runnable-lang="php"><pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="php"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">&#x3C;?</span><span style="color:#005CC5;--shiki-dark:#79B8FF">php</span></span>
 <span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">// PHP: audit AGENTS.md for bloat and anti-patterns</span></span>
 <span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">function</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> auditAgentsMd</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#D73A49;--shiki-dark:#F97583">string</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> $filePath)</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#D73A49;--shiki-dark:#F97583"> array</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    $content  </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> file_get_contents</span><span style="color:#24292E;--shiki-dark:#E1E4E8">($filePath);</span></span>
@@ -382,7 +377,7 @@ View on GitHub
 <span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    exit</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#005CC5;--shiki-dark:#79B8FF">1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span>
 <span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">// Output (bloated): "⚠ AGENTS.md issues: Too long: 350 lines (target ≤ 200); Contains file paths — replace with capability descriptions"</span></span>
-<span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">// Output (clean):   "✓ AGENTS.md is minimal and clean"</span></span></code></pre><div class="runnable-toolbar"><button class="runnable-btn" data-run-id="runnable-31" type="button">Run PHP</button><button class="runnable-btn runnable-btn--clear" data-clear-id="runnable-31" type="button" style="display:none">Clear</button></div><pre class="runnable-output" id="output-runnable-31" style="display:none"></pre></div>
+<span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">// Output (clean):   "✓ AGENTS.md is minimal and clean"</span></span></code></pre><div class="runnable-toolbar"><button class="runnable-btn" data-run-id="runnable-37" type="button">Run PHP</button><button class="runnable-btn runnable-btn--clear" data-clear-id="runnable-37" type="button" style="display:none">Clear</button></div><pre class="runnable-output" id="output-runnable-37" style="display:none"></pre></div>
 <h2 id="cross-references">Cross-References</h2>
 <ul>
 <li><a href="/knowledge/wiki/claude-code-workflows/">claude code workflows</a> — broader Claude Code workflow discipline: plan mode, hooks, global settings; AGENTS.md is one input layer</li>

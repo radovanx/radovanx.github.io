@@ -335,10 +335,42 @@ View on GitHub
 <span class="line"><span>Tokens in context: GROWS with each turn</span></span>
 <span class="line"><span>Signal on important context: budget / total tokens → DILUTES</span></span></code></pre>
 <p><strong>Two distinct hallucination modes triggered by this:</strong></p>
-<ul>
-<li><strong>Faithfulness hallucination</strong>: model drifts from context that IS loaded (schema, instructions). This is dumb zone failure.</li>
-<li><strong>Factuality hallucination</strong>: model invents something never in context (fake API, wrong macro). This is parametric knowledge failure — session length irrelevant.</li>
-</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th></th><th>Faithfulness Hallucination</th><th>Factuality Hallucination</th></tr></thead><tbody><tr><td><strong>What happens</strong></td><td>Model drifts from context that IS loaded</td><td>Model invents something never in context</td></tr><tr><td><strong>Example</strong></td><td>Ignores the schema you pasted; uses wrong types</td><td>Invents a fake API method that doesn’t exist</td></tr><tr><td><strong>Root cause</strong></td><td>Dumb zone — attention budget diluted</td><td>Parametric knowledge gap — session length irrelevant</td></tr><tr><td><strong>Fix</strong></td><td>Compact or clear the session</td><td>Load the right docs / add grounding</td></tr><tr><td><strong>When it appears</strong></td><td>Long sessions, bloated context</td><td>Any session length</td></tr></tbody></table>
 <p>Distinguishing these matters: faithfulness hallucination → compact/clear. Factuality hallucination → load the right docs.</p>
 <h2 id="cross-references">Cross-References</h2>
 <ul>
