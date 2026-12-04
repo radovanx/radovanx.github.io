@@ -84,7 +84,7 @@ View on GitHub
 <ul>
 <li><strong><a href="https://www.anthropic.com/research/formal-verification">Anthropic Research — LLMs are making formal software verification feasible at a much larger scale</a></strong> — full pipeline description, benchmark results, bug case studies, Opus 5.5 efficiency numbers, limitations, and roadmap</li>
 </ul>
-<p>Formal software verification — mathematically proving code is free of a class of bugs — has historically required years of expert effort. Anthropic and Theorem demonstrated in 2026 that LLMs can close that gap: Claude proved memory-safety properties for <strong>239 entry points across 123 open-source libraries</strong>, working at the compiled RISC-V assembly level.</p>
+<p>Formal software verification — mathematically proving code is free of a class of bugs — has historically required years of expert effort. Anthropic and Theorem demonstrated in 2026 that LLMs can close that gap: Claude attempted memory-safety proofs for <strong>239 entry points across 123 open-source libraries</strong>, working at the compiled RISC-V assembly level. (Note: Anthropic’s own README reports a fully-proved confirmed subset of ~60 entry points / 25 libraries; 239 is the total attempted — <a href="https://cellcog.ai/blog/anthropic-formal-verification/">cellcog.ai</a>, <a href="https://www.unite.ai/anthropic-says-claude-proved-security-properties-across-123-libraries/">unite.ai</a>, <a href="https://canberk.me/news/claude-formal-verification-123-open-source-libraries-risc-v-proofs-what-was-proved/">canberk.me</a>)</p>
 <blockquote>
 <p><strong>Key insight:</strong> A formal proof covers every possible input. Once proved, the corresponding fuzz test is superfluous — no mutation can find a crash that the proof says cannot exist.</p>
 </blockquote>
@@ -151,7 +151,7 @@ View on GitHub
 <p>The same approach proved higher-level properties:</p>
 <ul>
 <li><strong>zlib correctness</strong> — Claude formalized RFC 1950, then proved the Linux kernel’s zlib implements that spec correctly, at the x86 binary level</li>
-<li><strong>Python interpreter in Rust</strong> — proved behavioral equivalence against CPython semantics; 99.95% agreement across 1.7M generated programs</li>
+<li><strong>Python interpreter in Rust</strong> — proved behavioral equivalence against CPython semantics; 99.95% agreement across 1.7M generated programs (single source — needs verification)</li>
 <li><strong>PDF reader</strong> — more bugs found in one week than typically reported in a year</li>
 </ul>
 <h2 id="efficiency-trajectory">Efficiency Trajectory</h2>
