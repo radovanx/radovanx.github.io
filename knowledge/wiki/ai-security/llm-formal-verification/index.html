@@ -202,7 +202,7 @@ View on GitHub
 <h2 id="bugs-fuzzing-never-found">Bugs Fuzzing Never Found</h2>
 <p>While iterating on proofs, Claude surfaced bugs that had survived trillions of fuzz iterations:</p>
 <ul>
-<li><strong>CVE-2026-56132</strong> (libexpat) — triggered only by deeply nested XML input</li>
+<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-56132">CVE-2026-56132</a></strong> (libexpat, CVSS 6.9) — heap-based buffer overflow in <code>doProlog</code> triggered by deeply nested XML input causing scaffold array overflow; fixed in libexpat 2.8.2 (<a href="https://security-tracker.debian.org/tracker/CVE-2026-56132">Debian tracker</a>)</li>
 <li><strong>Counter underflow</strong> — required a ~20 MB input with one rare layout; led to out-of-bounds write</li>
 <li><strong>Out-of-bounds read</strong> — needed a 64 MB input and >2 GB memory; never reached by typical fuzzers</li>
 <li><strong>Silent security bypass</strong> — a file-access restriction feature that never crashed but silently skipped enforcement; fuzzing can’t detect logic bugs with no crash signal</li>
