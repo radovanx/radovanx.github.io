@@ -227,6 +227,32 @@ View on GitHub
 <p>Short benchmark tasks hide compound errors. A recent analysis found benchmarks overstate how well agents perform on real-world codebases by <strong>20× or more</strong>. (MIT Technology Review, December 2026 — single source, methodology not independently verified)</p>
 </blockquote>
 <h3 id="three-dim-factory-principles">Three Dim-Factory Principles</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Principle</th><th>What it means</th><th>Why it matters</th></tr></thead><tbody><tr><td><strong>1. Be explicit about what stops the line</strong></td><td>Define clear triggers before work starts: breaking change affecting other teams, unauthorized touch, failed check the agent can’t fix</td><td>These are risk decisions, not code decisions — a human must own them</td></tr><tr><td><strong>2. Make checks deterministic, not agentic</strong></td><td>Use fixed rules (same verdict every time) for everything rules can catch; use a <em>different</em> model from the author for agentic review; keep checks out of the agent’s reach</td><td>AI judges change verdicts 7–17% on identical reruns; an agent that can edit tests can pass them without fixing the problem</td></tr><tr><td><strong>3. Leave an audit trail for the reviewer</strong></td><td>When the line stops, give the human a clear record of what was checked, what failed, and what the agent tried</td><td>Enables a minutes-long decision instead of rereading 2,000 lines of code</td></tr></tbody></table>
 <p><strong>1. Be explicit about what stops the line.</strong> Define clear triggers up front: a breaking change that affects other teams, an attempt to modify something the agent isn’t authorized to touch, a failed check the agent can’t fix. These are decisions about risk — not code — that require a human.</p>
 <p><strong>2. Make checks deterministic, not agentic.</strong> Using another AI to verify AI output isn’t reliable: AI judges change their verdicts 7–17% of the time on identical reruns (<a href="https://aclanthology.org/2026.aacl-long.207/">“All Verdicts are Not Equal: Rethinking LLM Judge Reliability”</a>, AACL 2026 — arXiv ID 2610.12083 cited in original source but not independently confirmed in arXiv search; audited at temperature zero across multiple models). Use deterministic checks (fixed rules, same verdict every time) for everything rules can catch; reserve agentic review for intent and business logic, with a <em>different</em> model from the one that wrote the code. Keep checks out of the agent’s reach — an agent that can edit the tests can pass them without fixing the problem.</p>
 <p><strong>3. Leave an audit trail for the reviewer.</strong> When the line stops, give the human a clear record of what was checked, what failed, and what the agent tried. That enables a minutes-long decision rather than rereading the code.</p>
@@ -308,7 +334,7 @@ View on GitHub
 <span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">  @include </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> []  </span><span style="color:#6A737D;--shiki-dark:#6A737D"># who knows why this fails?</span></span>
 <span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">end</span></span></code></pre>
 <p>The same training-signal problem in TypeScript and PHP:</p>
-<div class="runnable-code-wrapper" data-runnable-id="runnable-397" data-runnable-lang="typescript"><pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="typescript"><code><span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">// TypeScript: same benchmark — both pass; RL can't tell them apart</span></span>
+<div class="runnable-code-wrapper" data-runnable-id="runnable-212" data-runnable-lang="typescript"><pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="typescript"><code><span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">// TypeScript: same benchmark — both pass; RL can't tell them apart</span></span>
 <span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">interface</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Params</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> { </span><span style="color:#E36209;--shiki-dark:#FFAB70">include</span><span style="color:#D73A49;--shiki-dark:#F97583">?:</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="color:#24292E;--shiki-dark:#E1E4E8">[]; </span><span style="color:#E36209;--shiki-dark:#FFAB70">exclude</span><span style="color:#D73A49;--shiki-dark:#F97583">?:</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="color:#24292E;--shiki-dark:#E1E4E8">[]; }</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">// ✅ Clean: idiomatic null-coalescing, no defensive indirection</span></span>
@@ -329,8 +355,8 @@ View on GitHub
 <span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  return</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> { include };</span></span>
 <span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">  // Output: { include: [] } — same result, but RL can't see the unnecessary try-catch</span></span>
-<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre><div class="runnable-toolbar"><button class="runnable-btn" data-run-id="runnable-397" type="button">Run</button><button class="runnable-btn runnable-btn--clear" data-clear-id="runnable-397" type="button" style="display:none">Clear</button></div><pre class="runnable-output" id="output-runnable-397" style="display:none"></pre></div>
-<div class="runnable-code-wrapper" data-runnable-id="runnable-398" data-runnable-lang="php"><pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="php"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">&#x3C;?</span><span style="color:#005CC5;--shiki-dark:#79B8FF">php</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre><div class="runnable-toolbar"><button class="runnable-btn" data-run-id="runnable-212" type="button">Run</button><button class="runnable-btn runnable-btn--clear" data-clear-id="runnable-212" type="button" style="display:none">Clear</button></div><pre class="runnable-output" id="output-runnable-212" style="display:none"></pre></div>
+<div class="runnable-code-wrapper" data-runnable-id="runnable-213" data-runnable-lang="php"><pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="php"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">&#x3C;?</span><span style="color:#005CC5;--shiki-dark:#79B8FF">php</span></span>
 <span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">// PHP: same training-signal problem — both fix the test, RL rewards both equally</span></span>
 <span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">// ✅ Clean: null-coalescing, intent is clear</span></span>
 <span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">function</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> buildFilters</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#D73A49;--shiki-dark:#F97583">array</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> $params)</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#D73A49;--shiki-dark:#F97583"> array</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -350,7 +376,7 @@ View on GitHub
 <span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
 <span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    return</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> [</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'include'</span><span style="color:#D73A49;--shiki-dark:#F97583"> =></span><span style="color:#24292E;--shiki-dark:#E1E4E8"> $include];</span></span>
 <span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">    // Output: ['include' => []] — passes the test; test suite can't see the smell</span></span>
-<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre><div class="runnable-toolbar"><button class="runnable-btn" data-run-id="runnable-398" type="button">Run PHP</button><button class="runnable-btn runnable-btn--clear" data-clear-id="runnable-398" type="button" style="display:none">Clear</button></div><pre class="runnable-output" id="output-runnable-398" style="display:none"></pre></div>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre><div class="runnable-toolbar"><button class="runnable-btn" data-run-id="runnable-213" type="button">Run PHP</button><button class="runnable-btn runnable-btn--clear" data-clear-id="runnable-213" type="button" style="display:none">Clear</button></div><pre class="runnable-output" id="output-runnable-213" style="display:none"></pre></div>
 <blockquote>
 <p><strong>Key insight:</strong> Tests give you feedback in seconds, but the cost function of bad architecture is measured in weeks, months, or even years. RL can run millions of loops to optimize each model generation — but it can’t optimize for the thing with a multi-month feedback loop.</p>
 </blockquote>
@@ -429,7 +455,7 @@ View on GitHub
 <span class="line"><span>+   ├── resource-client.test.ts # NEW — covers request/response mapping</span></span>
 <span class="line"><span>~   └── resource-route.ts       # MODIFIED — wires create action into UI</span></span></code></pre>
 <p><strong>Types and method signatures</strong> for the key new functions:</p>
-<div class="runnable-code-wrapper" data-runnable-id="runnable-399" data-runnable-lang="typescript"><pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="typescript"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">interface</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Item</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<div class="runnable-code-wrapper" data-runnable-id="runnable-214" data-runnable-lang="typescript"><pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="typescript"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">interface</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Item</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">  id</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> ItemId</span><span style="color:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">  parentId</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> ItemId</span><span style="color:#D73A49;--shiki-dark:#F97583"> |</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="color:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span>
@@ -439,7 +465,7 @@ View on GitHub
 <span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">  direction</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> 'up'</span><span style="color:#D73A49;--shiki-dark:#F97583"> |</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> 'down'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">resolveTarget</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(items: Item[], cursor: Cursor): ItemId </span><span style="color:#D73A49;--shiki-dark:#F97583">|</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> null</span></span></code></pre><div class="runnable-toolbar"><button class="runnable-btn" data-run-id="runnable-399" type="button">Run</button><button class="runnable-btn runnable-btn--clear" data-clear-id="runnable-399" type="button" style="display:none">Clear</button></div><pre class="runnable-output" id="output-runnable-399" style="display:none"></pre></div>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">resolveTarget</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(items: Item[], cursor: Cursor): ItemId </span><span style="color:#D73A49;--shiki-dark:#F97583">|</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> null</span></span></code></pre><div class="runnable-toolbar"><button class="runnable-btn" data-run-id="runnable-214" type="button">Run</button><button class="runnable-btn runnable-btn--clear" data-clear-id="runnable-214" type="button" style="display:none">Clear</button></div><pre class="runnable-output" id="output-runnable-214" style="display:none"></pre></div>
 <blockquote>
 <p>None of these take long to produce (the model drafts them, you argue with it), and every one of them is a decision you’d otherwise make implicitly during code review — at the most expensive possible time to change your mind.</p>
 </blockquote>
