@@ -280,8 +280,8 @@ View on GitHub
 <span class="line"><span>Self-hosted (Docker)            — multi-user, tenant isolation, whitelabelable</span></span>
 <span class="line"><span>Cloud (hosted)                  — AnythingLLM-managed option</span></span></code></pre>
 <h2 id="llm-backend-evolution">LLM Backend Evolution</h2>
-<p>As of October 2026, the built-in engine migrated from <strong>Ollama</strong> to <strong>llama.cpp</strong> managed by AMD’s <strong>Lemonade</strong> runtime. Reason: Ollama added complexity that slowed AnythingLLM’s control over hardware. llama.cpp gives direct control over CPU/GPU/NPU scheduling.</p>
-<p>v1.16.1 added <strong>Microsoft Foundry Local</strong> support — runs models on the CPU, GPU, and NPU of any Windows PC with no extra installation.</p>
+<p>As of <strong>v1.18.0</strong> (late 2026; exact release date not independently confirmed), the built-in engine migrated from <strong>Ollama</strong> to <strong>llama.cpp</strong> managed by AMD’s <strong>Lemonade</strong> runtime (<a href="https://docs.anythingllm.com/changelog/v1.18.0">changelog</a>). Reason: Ollama added complexity that slowed AnythingLLM’s control over hardware. llama.cpp gives direct control over CPU/GPU/NPU scheduling.</p>
+<p><strong>v1.16.1</strong> (September 2026, <a href="https://anythingllm.com/blog/foundry-local">blog</a>) added <strong>Microsoft Foundry Local</strong> support — runs models on the CPU, GPU, and NPU of any Windows PC with no extra installation.</p>
 <h2 id="developer-api">Developer API</h2>
 <p>AnythingLLM exposes a full REST API for custom integrations — the same pipeline that powers the UI is available as a programmable backend.</p>
 <div class="runnable-code-wrapper" data-runnable-id="runnable-49" data-runnable-lang="typescript"><pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="typescript"><code><span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">// Connect to a local AnythingLLM workspace via its Developer API</span></span>
